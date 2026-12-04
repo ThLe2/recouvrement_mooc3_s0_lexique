@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexique du module — MOOC 3 Process auto</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 3 · Process auto <span>/</span> Lexique</div><h1>Lexique du module</h1><p class="sous">Les mots que vous entendrez tous les jours</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Les mots du process auto</h2><div class="carte"><dl class="lex"><dt>LLD — location longue durée</dt><dd>Le client loue le véhicule pour une durée déterminée. Il n'existe aucune option d'achat : le véhicule reste la propriété du bailleur pendant toute la durée du contrat, et après.</dd><dt>LOA — location avec option d'achat</dt><dd>Comme la LLD, avec une option d'achat en fin de contrat. Tant que l'option n'est pas levée, le bailleur reste propriétaire. La LOA est une opération de crédit à la consommation.</dd><dt>Bailleur / loueur</dt><dd>L'entreprise propriétaire du véhicule, pour le compte de laquelle Concilian agit.</dd><dt>Locataire / débiteur</dt><dd>Le client qui loue le véhicule et qui ne paie plus. Il n'a que l'usage du véhicule, à charge de le restituer.</dd><dt>Résiliation du contrat</dt><dd>Fin du contrat de location prévue par ses clauses en cas d'impayés, après une mise en demeure restée sans effet. Elle oblige à restituer le véhicule et ouvre droit à l'indemnité de résiliation prévue au contrat.</dd><dt>Déchéance du terme</dt><dd>Sanction d'un crédit : le débiteur perd le bénéfice de l'étalement, et la totalité des sommes devient immédiatement exigible. Elle suppose une mise en demeure préalable, par lettre recommandée, laissant un délai raisonnable.</dd><dt>Titre exécutoire</dt><dd>Document (jugement, ordonnance revêtue de la formule exécutoire…) qui permet de faire exécuter de force : saisir, appréhender, avec au besoin le concours de la force publique.</dd><dt>Commissaire de justice</dt><dd>Nouveau nom de l'huissier de justice (depuis 2022). Il signifie les actes et exécute les saisies sur le terrain.</dd><dt>Injonction de payer (IP)</dt><dd>Procédure rapide, écrite, sans audience au départ, pour obtenir un titre sur une somme d'argent. Possible quel que soit le montant ; elle ne permet pas d'obtenir la restitution du véhicule. Règle de tri Concilian : utilisée pour les dossiers jusqu'à 10 000 € inclus. En cas d'opposition, l'avocat n'est obligatoire que devant le tribunal judiciaire au-delà de 10 000 € ; pour un crédit à la consommation (dont la LOA), le juge des contentieux de la protection est compétent et l'avocat n'y est pas obligatoire.</dd><dt>Assignation</dt><dd>Acte par lequel le commissaire de justice convoque le débiteur devant le tribunal pour qu'un jugement soit rendu. On peut y demander à la fois le paiement et la restitution du véhicule. Règle de tri Concilian : utilisée pour les dossiers de plus de 10 000 €.</dd><dt>Saisie-appréhension</dt><dd>Procédure qui permet de reprendre de force un bien meuble — ici le véhicule — que le débiteur doit restituer. Elle ne sert pas à faire vendre pour se payer : elle remet le bien à celui qui y a droit.</dd><dt>Injonction de délivrer ou de restituer</dt><dd>Ordonnance du juge de l'exécution, obtenue sur requête quand on n'a pas encore de titre, qui ordonne au locataire de rendre le véhicule. Il a 15 jours pour s'exécuter ou former opposition. Sans opposition, la formule exécutoire est apposée à la demande du bailleur.</dd><dt>SIV — système d'immatriculation des véhicules</dt><dd>Fichier national des certificats d'immatriculation. Pratique Concilian : le commissaire de justice chargé d'exécuter un titre déclare le véhicule au SIV (CPCE, art. L. 223-1), ce qui empêche la délivrance d'un certificat à un acquéreur. La déclaration ne ramène pas le véhicule et ne l'empêche pas de circuler.</dd><dt>PV de détournement</dt><dd>Nom donné chez Concilian au procès-verbal par lequel le commissaire de justice constate que le véhicule est introuvable ou n'a pas été représenté (procès-verbal de recherches infructueuses). Il n'est pas dressé spontanément : il faut le demander. Il constate une situation ; il ne prouve pas à lui seul une infraction. C'est une pièce essentielle si une plainte est décidée.</dd><dt>Abus de confiance</dt><dd>Infraction commise par celui qui détourne un bien qui lui a été remis à charge de le rendre (art. 314-1 du Code pénal). C'est le fondement possible d'une plainte contre le locataire qui a vendu ou dissimulé le véhicule — et non le vol. L'absence du véhicule ne suffit pas : il faut des éléments montrant un détournement. Chez Concilian, la plainte est décidée au cas par cas.</dd><dt>Soulte</dt><dd>Solde après la vente du véhicule, établi par un décompte écrit selon les règles du contrat. Il peut être en faveur du bailleur, ou du débiteur si le prix imputé dépasse la dette — l'excédent lui est alors restitué. En LOA consentie à un particulier, l'indemnité de résiliation se calcule déjà en déduisant la valeur vénale du véhicule (C. consom., art. D. 312-18) : le prix ne se déduit qu'une fois.</dd></dl></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
